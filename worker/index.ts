@@ -1,4 +1,5 @@
 import { observeCrawlerRequest } from "./crawler-observations";
+import { handleMcpRequest } from "./mcp";
 import redirects from "./redirects.json";
 
 type Env = {
@@ -47,6 +48,11 @@ const worker = {
     if (url.hostname === "www.pdfdark.org") {
       url.hostname = "pdfdark.org";
       return Response.redirect(url.toString(), 301);
+    }
+
+    // Streamable HTTP MCP endpoint for official MCP Registry & AI agents.
+    if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
+      return handleMcpRequest(request);
     }
 
     const target = redirectTarget(url.pathname);
