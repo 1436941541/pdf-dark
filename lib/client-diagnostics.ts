@@ -48,6 +48,7 @@ export function diagnosticTarget(input: string) {
     if (host === "google-analytics.com" || host.endsWith(".google-analytics.com")) return { service: "google_analytics", url: "google_analytics:collect", rsc: false };
     if (host === "googletagmanager.com" || host.endsWith(".googletagmanager.com")) return { service: "google_tag_manager", url: "google_tag_manager:script", rsc: false };
     if (host === "clarity.ms" || host.endsWith(".clarity.ms")) return { service: "clarity", url: "clarity:resource", rsc: false };
+    if (host === "pvuv.ai" || host.endsWith(".pvuv.ai")) return { service: "pvuv", url: "pvuv:resource", rsc: false };
     if (host === "yj-pulse.vercel.app") return { service: "umami", url: "umami:resource", rsc: false };
     return { service: "external", url: "external:resource", rsc: false };
   } catch { return null; }

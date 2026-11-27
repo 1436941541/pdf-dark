@@ -97,10 +97,10 @@ export default function PrivacyPage() {
             addresses are anonymized by GA4 by default and not stored.
           </li>
           <li>
-            <strong className="text-neutral-100">Umami</strong>{" "}
-            — a privacy-friendly counter we host ourselves: page views,
-            referrers and country, with no cookies and no cross-site
-            tracking.
+            <strong className="text-neutral-100">PVUV.ai</strong>{" "}
+            — privacy-focused web analytics for page views, referrers, bot
+            filtering and aggregate tool usage events; IP addresses are stored
+            only as truncated hashes.
           </li>
           <li>
             <strong className="text-neutral-100">Microsoft Clarity</strong>{" "}

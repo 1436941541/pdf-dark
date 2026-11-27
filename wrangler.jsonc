@@ -4,11 +4,12 @@
   "name": "pdf-dark",
   "main": "worker/index.ts",
   "vars": {
-    "CRAWLER_COLLECTION_ENABLED": "true",
+    "PVUV_SITE": "eAW676yt",
+    "CRAWLER_COLLECTION_ENABLED": "false",
     "CRAWLER_INGEST_URL": "https://yj-pulse.vercel.app/api/crawlers/ingest",
     "CRAWLER_ALLOWED_HOSTS": "pdfdark.org,www.pdfdark.org"
   },
-  // CRAWLER_KEY_ID and CRAWLER_SIGNING_SECRET are Worker secrets (wrangler secret put), never in this file.
+  // PVUV_INGEST_TOKEN (and legacy CRAWLER_*) are Worker secrets (wrangler secret put), never in this file.
   "compatibility_date": "2026-11-15",
   "observability": { "enabled": true },
   // Production lives on pdfdark.org; disable workers.dev to prevent duplicate indexing.

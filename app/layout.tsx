@@ -57,11 +57,24 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       {/* AdSense 要求脚本放在每个页面的 <head> 里：用原生 script 由服务端直接输出，
           不用 next/script（它会加 data-nscript 属性，AdSense 会报不支持） */}
-      <head>
+      <head suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.pvuv=window.pvuv||function(){(window.pvuv.q=window.pvuv.q||[]).push(arguments)}",
+          }}
+        />
+        <script
+          defer
+          src="https://www.pvuv.ai/f.js"
+          data-site="eAW676yt"
+          data-api="https://in.pvuv.ai"
+        />
         <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}

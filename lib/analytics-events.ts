@@ -26,6 +26,7 @@ type Data = Record<string, string | number>;
 type Event = { name: string; data: Data };
 declare global {
   interface Window {
+    pvuv?: ((command: string, ...args: unknown[]) => unknown) & { q?: unknown[] };
     umami?: { track: (name: string, data: Data) => unknown };
   }
 }
@@ -38,17 +39,28 @@ export function telemetryPage(path: string): string {
   return pathname.startsWith("/blog") ? "/blog" : "/other";
 }
 
+function hasTracker(): boolean {
+  return typeof window !== "undefined" && (typeof window.pvuv === "function" || typeof window.umami?.track === "function");
+}
+
 function send(event: Event) {
   // Analytics must never block a PDF operation or create unhandled rejections.
-  try { void Promise.resolve(window.umami!.track(event.name, event.data)).catch(() => {}); } catch {}
+  try {
+    if (typeof window.pvuv === "function") {
+      void Promise.resolve(window.pvuv("event", event.name, event.data)).catch(() => {});
+    }
+    if (typeof window.umami?.track === "function") {
+      void Promise.resolve(window.umami.track(event.name, event.data)).catch(() => {});
+    }
+  } catch {}
 }
 export function flushAnalyticsEvents() {
-  if (typeof window === "undefined" || typeof window.umami?.track !== "function") return;
+  if (!hasTracker()) return;
   for (const event of queue.splice(0)) send(event);
 }
 function track(name: string, data: Data) {
   if (typeof window === "undefined") return;
-  if (typeof window.umami?.track === "function") {
+  if (hasTracker()) {
     flushAnalyticsEvents();
     send({ name, data });
   } else {

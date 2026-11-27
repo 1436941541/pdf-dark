@@ -15,6 +15,44 @@ declare class HTMLRewriter {
 
 const REDIRECTS: Record<string, string> = redirects;
 const LOCALE_SEGMENTS = new Set(["es", "pt", "de"]);
+const PVUV_CRAWLERS =
+  /chatgpt-user|oai-searchbot|gptbot|perplexity-user|perplexitybot|claude-user|claude-searchbot|claudebot|bingbot|googlebot|applebot|duckduckbot|duckassistbot|yandexbot|meta-externalagent|bytespider/i;
+const PVUV_ASSET = /\.(?!(?:html?|txt|xml|md)$)[a-z0-9]{1,8}$/i;
+
+function reportPvuvCrawler(
+  request: Request,
+  response: Response,
+  ctx: Context,
+  env: Record<string, string | undefined>,
+): void {
+  if (request.method !== "GET" && request.method !== "HEAD") return;
+  if (!env.PVUV_SITE || !env.PVUV_INGEST_TOKEN) return;
+  const ua = request.headers.get("user-agent") ?? "";
+  if (!PVUV_CRAWLERS.test(ua)) return;
+  const path = new URL(request.url).pathname;
+  if (path.startsWith("/api/") || path.startsWith("/_") || PVUV_ASSET.test(path)) return;
+  ctx.waitUntil(
+    fetch(`https://api.pvuv.ai/v1/sites/${env.PVUV_SITE}/crawler_hits`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.PVUV_INGEST_TOKEN}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        hits: [
+          {
+            ua,
+            path,
+            ip: request.headers.get("cf-connecting-ip"),
+            status: response.status,
+            ts: Date.now(),
+          },
+        ],
+      }),
+      signal: AbortSignal.timeout(3000),
+    }).catch(() => {}),
+  );
+}
 
 function normalizePath(pathname: string): string {
   return pathname.replace(/\/+$/, "") || "/";
@@ -81,6 +119,12 @@ const worker = {
     }
 
     response = withSecurityHeaders(response);
+    reportPvuvCrawler(
+      request,
+      response,
+      ctx,
+      env as Record<string, string | undefined>,
+    );
     observeCrawlerRequest(
       request,
       response,

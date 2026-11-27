@@ -57,6 +57,18 @@ test('PDF metadata allowlist excludes raw properties, query strings and invalid 
   assert.equal(analytics.telemetryPage('/whiten-pdf-background?secret=yes'), '/whiten-pdf-background');
 });
 
+test('trackPdfEvent forwards allowlisted events to window.pvuv when present', () => {
+  const pvuvCalls = [];
+  globalThis.window = {
+    location: { pathname: '/invert-pdf-colors?token=secret' },
+    pvuv: (...args) => pvuvCalls.push(args),
+  };
+  analytics.flushAnalyticsEvents();
+  analytics.trackPdfEvent('pdf_download', { tool: 'invert', stage: 'export', pages: 4 });
+  assert.equal(pvuvCalls.length, 1);
+  assert.deepEqual(pvuvCalls[0], ['event', 'pdf_download', { tool: 'invert', stage: 'export', page: '/invert-pdf-colors', pages: 4 }]);
+});
+
 test('sync and async analytics failures never affect a successful operation', async () => {
   setup(() => { throw Error('offline'); });
   assert.doesNotThrow(() => beginPdfOperation('whiten', 'export').success());
