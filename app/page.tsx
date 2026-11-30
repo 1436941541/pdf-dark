@@ -213,6 +213,12 @@ export default function Home() {
             Need a grayscale or two-color copy instead?{" "}
             <Link href="/pdf-to-black-and-white" className="text-amber-400 hover:underline">Convert your PDF to black and white</Link>.
           </p>
+          <p className="mt-3 text-sm text-neutral-500">
+            Working with a gray or crooked scan?{" "}
+            <Link href="/whiten-pdf-background" className="text-amber-400 hover:underline">Whiten the PDF background</Link>{" "}
+            or{" "}
+            <Link href="/deskew-pdf" className="text-amber-400 hover:underline">deskew PDF pages</Link>.
+          </p>
         </section>
 
         {/* Visual proof — original vs naive inversion vs PDF Dark */}

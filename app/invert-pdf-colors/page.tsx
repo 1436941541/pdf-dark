@@ -444,6 +444,21 @@ export default function InvertPdfColorsPage() {
                 >
                   More on scanned PDFs
                 </Link>
+                . If a scan is crooked or has gray paper before printing, you
+                can also{" "}
+                <Link
+                  href="/deskew-pdf"
+                  className="text-amber-400 hover:underline"
+                >
+                  deskew PDF pages
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/whiten-pdf-background"
+                  className="text-amber-400 hover:underline"
+                >
+                  whiten the PDF background
+                </Link>
                 .
               </p>
             </div>
