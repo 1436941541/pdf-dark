@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Downloader } from "@/components/downloader";
+import { BelowToolAd } from "@/components/below-tool-ad";
 import { Footer } from "@/components/footer";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import {
@@ -221,6 +222,7 @@ export default function InvertPdfColorsEsPage() {
             </Link>
             .
           </p>
+          <BelowToolAd label="Publicidad" />
         </section>
 
         <section

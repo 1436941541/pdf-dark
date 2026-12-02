@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Downloader } from "@/components/downloader";
+import { BelowToolAd } from "@/components/below-tool-ad";
 import { Footer } from "@/components/footer";
 import { ToolNavigation } from "@/components/tool-navigation";
 import { IconLock, IconPalette, IconDownload, IconSmartphone } from "@/components/icons";
@@ -184,6 +185,7 @@ export default function InvertPdfColorsPage() {
             </Link>
             .
           </p>
+          <BelowToolAd />
         </section>
 
         {/* How it works + two real 3-column output comparisons */}

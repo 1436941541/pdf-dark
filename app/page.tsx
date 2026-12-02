@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Converter } from "@/components/converter";
+import { BelowToolAd } from "@/components/below-tool-ad";
 import { Footer } from "@/components/footer";
 import { ToolNavigation } from "@/components/tool-navigation";
 import { IconLock, IconPalette, IconSmartphone } from "@/components/icons";
@@ -219,6 +220,7 @@ export default function Home() {
             or{" "}
             <Link href="/deskew-pdf" className="text-amber-400 hover:underline">deskew PDF pages</Link>.
           </p>
+          <BelowToolAd />
         </section>
 
         {/* Visual proof — original vs naive inversion vs PDF Dark */}

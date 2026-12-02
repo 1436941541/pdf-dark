@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Converter } from "@/components/converter";
+import { BelowToolAd } from "@/components/below-tool-ad";
 import { Footer } from "@/components/footer";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { IconLock, IconPalette, IconSmartphone } from "@/components/icons";
@@ -230,6 +231,7 @@ export default function HomePt() {
             </Link>
             .
           </p>
+          <BelowToolAd label="Publicidade" />
         </section>
 
         {/* Visual proof */}
