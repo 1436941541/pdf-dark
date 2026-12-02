@@ -1,7 +1,7 @@
 "use client";
 
 import { readPdfFile } from "@/lib/pdf-file-read-diagnostics";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { loadPageBitmap, type PdfFailureDiagnostic, type PdfReaderStep, type ImageCacheSnapshotProvider } from "@/lib/pdf-image-diagnostics";
 import { summarizeImageCache } from "@/lib/pdf-image-resource-diagnostics";
@@ -98,6 +98,87 @@ function throwIfCancelled(cancelled: () => boolean) {
 function isCancellationError(error: unknown) {
   return error instanceof DOMException && error.name === "AbortError";
 }
+
+type PageListProps = {
+  pages: PageImage[];
+  zoom: number;
+  themeBg: string;
+  placeholderWidth: number;
+  placeholderHeight: number;
+  /** Hold the next page's space while later pages are still being sized. */
+  showTrailingPlaceholder: boolean;
+  pageAlt: (n: number) => string;
+  pageRefs: React.RefObject<(HTMLDivElement | null)[]>;
+  rootRef: React.RefObject<HTMLDivElement | null>;
+};
+
+/**
+ * The page column. Memoized and fed deferred props so a tap on the sidebar,
+ * the page pill or a theme button paints its own feedback first instead of
+ * waiting for every page of a long document to re-render (INP).
+ */
+const PageList = memo(function PageList({
+  pages,
+  zoom,
+  themeBg,
+  placeholderWidth,
+  placeholderHeight,
+  showTrailingPlaceholder,
+  pageAlt,
+  pageRefs,
+  rootRef,
+}: PageListProps) {
+  return (
+    <div ref={rootRef} className="space-y-4">
+      {pages.map((p, i) => (
+        <div
+          key={i}
+          data-page-index={i}
+          ref={(el) => {
+            pageRefs.current[i] = el;
+          }}
+          className="mx-auto overflow-hidden rounded-lg shadow-2xl"
+          style={{ maxWidth: p.layoutWidth * zoom, background: themeBg }}
+        >
+          {p.image ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={p.image.displayUrl}
+              alt={pageAlt(i + 1)}
+              width={p.layoutWidth}
+              height={p.layoutHeight}
+              loading="lazy"
+              decoding="async"
+              className="block w-full h-auto"
+            />
+          ) : (
+            // Not rendered yet, or released far from the view: hold the
+            // page's exact space so scrolling and jumps stay in place.
+            <div
+              className="w-full"
+              style={{ aspectRatio: `${p.layoutWidth} / ${p.layoutHeight}` }}
+            />
+          )}
+        </div>
+      ))}
+      {/* While later pages are still rendering, hold the next page's
+          space (sized like page 1) so each new page lands where the
+          placeholder was rather than pushing the content below it. */}
+      {showTrailingPlaceholder && (
+        <div
+          aria-hidden="true"
+          className="mx-auto rounded-lg"
+          style={{
+            maxWidth: placeholderWidth * zoom,
+            aspectRatio: `${placeholderWidth} / ${placeholderHeight}`,
+            background: themeBg,
+            opacity: 0.5,
+          }}
+        />
+      )}
+    </div>
+  );
+});
 
 export function PdfViewer({ file, onReset, locale = "en" }: Props) {
   const t = T[locale];
@@ -215,9 +296,11 @@ export function PdfViewer({ file, onReset, locale = "en" }: Props) {
 
   // Track which page is currently in view. We pick the entry with the largest
   // intersection ratio so a long page in the middle "wins" over a tiny sliver
-  // of the next one.
+  // of the next one. Keyed on the rendered (deferred) list so newly committed
+  // page elements are always the ones being observed.
+  const listPages = useDeferredValue(pages);
   useEffect(() => {
-    if (status !== "ready" || pages.length === 0) return;
+    if (status !== "ready" || listPages.length === 0) return;
     const visible = new Map<number, number>();
     const io = new IntersectionObserver(
       (entries) => {
@@ -246,7 +329,7 @@ export function PdfViewer({ file, onReset, locale = "en" }: Props) {
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, [status, pages.length]);
+  }, [status, listPages.length]);
 
   // Keep the jump-to-page input synced when scroll changes currentPage.
   useEffect(() => {
@@ -897,6 +980,10 @@ export function PdfViewer({ file, onReset, locale = "en" }: Props) {
   const themeBg = bgCss(
     effectiveThemeBg(theme, appliedDarkness / 100, appliedWarmth / 100),
   );
+  // The page column follows zoom and background one deferred render behind,
+  // so the tapped control repaints before the (possibly long) page list does.
+  const listZoom = useDeferredValue(zoom);
+  const listThemeBg = useDeferredValue(themeBg);
 
   // Slider tracks are painted with the actual background colors each end of
   // the range would produce (live values, so the tracks respond while
@@ -1210,7 +1297,9 @@ export function PdfViewer({ file, onReset, locale = "en" }: Props) {
         </button>
       </aside>
 
-      {status === "loading" && (
+      {/* Also covers the frame where status is ready but the deferred page
+          list hasn't caught up yet, so the box never collapses (CLS). */}
+      {(status === "loading" || (status === "ready" && listPages.length === 0)) && (
         <div
           className="mx-auto flex flex-col items-center justify-center overflow-hidden rounded-lg text-center text-neutral-400"
           style={{
@@ -1241,55 +1330,18 @@ export function PdfViewer({ file, onReset, locale = "en" }: Props) {
         </div>
       )}
 
-      {status === "ready" && (
-        <div ref={scrollRootRef} className="space-y-4">
-          {pages.map((p, i) => (
-            <div
-              key={i}
-              data-page-index={i}
-              ref={(el) => {
-                pageRefs.current[i] = el;
-              }}
-              className="mx-auto overflow-hidden rounded-lg shadow-2xl"
-              style={{ maxWidth: p.layoutWidth * zoom, background: themeBg }}
-            >
-              {p.image ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={p.image.displayUrl}
-                  alt={t.viewer.pageAlt(i + 1)}
-                  width={p.layoutWidth}
-                  height={p.layoutHeight}
-                  loading="lazy"
-                  decoding="async"
-                  className="block w-full h-auto"
-                />
-              ) : (
-                // Not rendered yet, or released far from the view: hold the
-                // page's exact space so scrolling and jumps stay in place.
-                <div
-                  className="w-full"
-                  style={{ aspectRatio: `${p.layoutWidth} / ${p.layoutHeight}` }}
-                />
-              )}
-            </div>
-          ))}
-          {/* While later pages are still rendering, hold the next page's
-              space (sized like page 1) so each new page lands where the
-              placeholder was rather than pushing the content below it. */}
-          {pages.length < progress.total && (
-            <div
-              aria-hidden="true"
-              className="mx-auto rounded-lg"
-              style={{
-                maxWidth: placeholderSize.width * zoom,
-                aspectRatio: `${placeholderSize.width} / ${placeholderSize.height}`,
-                background: themeBg,
-                opacity: 0.5,
-              }}
-            />
-          )}
-        </div>
+      {status === "ready" && listPages.length > 0 && (
+        <PageList
+          pages={listPages}
+          zoom={listZoom}
+          themeBg={listThemeBg}
+          placeholderWidth={placeholderSize.width}
+          placeholderHeight={placeholderSize.height}
+          showTrailingPlaceholder={listPages.length < progress.total}
+          pageAlt={t.viewer.pageAlt}
+          pageRefs={pageRefs}
+          rootRef={scrollRootRef}
+        />
       )}
     </div>
   );
