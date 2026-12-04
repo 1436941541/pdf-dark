@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <LegalFrame>
+    <LegalFrame breadcrumbs={[{ name: "Home", href: "/" }, { name: "About", href: "/about" }]}>
       <article className="max-w-2xl mx-auto px-6 py-16 text-neutral-300 leading-relaxed">
         <h1 className="text-3xl font-bold text-neutral-50 mb-8">
           About PDF Dark

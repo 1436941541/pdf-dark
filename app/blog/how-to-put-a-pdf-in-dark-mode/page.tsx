@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ResponsiveNavigation } from "@/components/responsive-navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -143,6 +144,7 @@ export default function HowToDarkenPdfPage() {
       </header>
 
       <main className="flex-1 w-full">
+        <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }, { name: "How to Put a PDF in Dark Mode", href: "/blog/how-to-put-a-pdf-in-dark-mode" }]} />
         <article className="max-w-3xl mx-auto px-6 py-16 text-neutral-300 leading-relaxed">
           <h1 className="text-3xl sm:text-4xl font-bold text-neutral-50 leading-tight mb-4">
             How to Put a PDF in Dark Mode (Permanent File or Built-In Settings)

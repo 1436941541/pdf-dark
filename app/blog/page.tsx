@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ResponsiveNavigation } from "@/components/responsive-navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -51,6 +52,7 @@ export default function BlogIndexPage() {
       </header>
 
       <main className="flex-1 w-full">
+        <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }]} />
         <section className="max-w-4xl mx-auto px-6 pt-16 pb-20">
           <h1 className="text-4xl font-bold tracking-tight text-center">
             The PDF Dark Blog

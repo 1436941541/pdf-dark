@@ -26,7 +26,7 @@ function formatDate(iso: string) {
 
 export default function ChangelogPage() {
   return (
-    <LegalFrame>
+    <LegalFrame breadcrumbs={[{ name: "Home", href: "/" }, { name: "Changelog", href: "/changelog" }]}>
       <article className="max-w-2xl mx-auto px-6 py-16 text-neutral-300 leading-relaxed">
         <h1 className="text-3xl font-bold text-neutral-50 mb-4">Changelog</h1>
         <p className="text-lg mb-12">

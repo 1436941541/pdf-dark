@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DeskewWorkspace } from "@/components/deskew-workspace";
@@ -107,6 +108,7 @@ export default function DeskewPage() {
         </div>
       </header>
       <main className="w-full flex-1">
+        <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Deskew PDF", href: "/deskew-pdf" }]} />
         <section className="mx-auto max-w-5xl px-6 pb-8 pt-10 text-center">
           <h1 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">Deskew PDF</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-neutral-300">

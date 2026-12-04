@@ -1,11 +1,18 @@
 import Link from "next/link";
+import { Breadcrumbs, type BreadcrumbItem } from "@/components/breadcrumbs";
 import { Footer } from "@/components/footer";
 
 /**
  * Shared chrome for legal pages (Privacy / Terms).
  * Keeps the home page's full-featured header simple and doesn't import Converter/etc.
  */
-export function LegalFrame({ children }: { children: React.ReactNode }) {
+export function LegalFrame({
+  children,
+  breadcrumbs,
+}: {
+  children: React.ReactNode;
+  breadcrumbs?: BreadcrumbItem[];
+}) {
   return (
     <div className="flex flex-col flex-1 w-full">
       <header className="w-full border-b border-neutral-800">
@@ -26,7 +33,10 @@ export function LegalFrame({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="flex-1 w-full">{children}</main>
+      <main className="flex-1 w-full">
+        {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+        {children}
+      </main>
 
       <Footer />
     </div>

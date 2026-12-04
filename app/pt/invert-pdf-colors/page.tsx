@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ResponsiveNavigation } from "@/components/responsive-navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -135,6 +136,7 @@ export default function InvertPdfColorsPtPage() {
       </header>
 
       <main className="flex-1 w-full">
+        <Breadcrumbs items={[{ name: "Início", href: "/pt" }, { name: "Inverter cores de PDF", href: "/pt/invert-pdf-colors" }]} />
         {/* Hero */}
         <section className="max-w-4xl mx-auto px-6 pt-10 pb-14 text-center">
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">

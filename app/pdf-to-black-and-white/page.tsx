@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -153,6 +154,7 @@ export default function BlackAndWhitePage() {
         </div>
       </header>
       <main className="w-full flex-1">
+        <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "PDF to Black and White", href: "/pdf-to-black-and-white" }]} />
         <section className="mx-auto max-w-5xl px-6 pb-8 pt-10 text-center">
           <h1 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
             Convert PDF to

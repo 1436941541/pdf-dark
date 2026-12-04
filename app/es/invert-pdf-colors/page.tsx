@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ResponsiveNavigation } from "@/components/responsive-navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -181,6 +182,7 @@ export default function InvertPdfColorsEsPage() {
       </header>
 
       <main className="flex-1 w-full">
+        <Breadcrumbs items={[{ name: "Inicio", href: "/es" }, { name: "Invertir colores PDF", href: "/es/invert-pdf-colors" }]} />
         <section className="max-w-4xl mx-auto px-6 pt-10 pb-12 text-center">
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
             Invertir colores PDF
