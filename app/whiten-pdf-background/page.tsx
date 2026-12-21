@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { BackgroundWorkspace } from "@/components/background-workspace";
+import { QuickSpecs, type QuickSpecRow } from "@/components/quick-specs";
 import { Footer } from "@/components/footer";
 import { IconLock } from "@/components/icons";
 import { ToolNavigation } from "@/components/tool-navigation";
@@ -151,6 +152,36 @@ export default function WhitenPdfBackgroundPage() {
           </div>
         </section>
         <BackgroundWorkspace />
+        <QuickSpecs
+          ariaLabel="Whiten PDF Background quick specifications"
+          rows={[
+            {
+              label: "Engine & Stack",
+              value:
+                "100% local browser processing via Mozilla PDF.js, pdf-lib, OffscreenCanvas, and a background Web Worker. Open-source MIT code on GitHub.",
+            },
+            {
+              label: "Privacy Verification",
+              value:
+                "Zero server uploads. Verify in DevTools (F12 → Network tab shows 0 upload requests) or run offline after loading — confidential contracts and ID scans stay on your device.",
+            },
+            {
+              label: "Whitening & Stamp Protection",
+              value:
+                "0–100% cleaning strength slider (5% steps, default 65%) with live side-by-side preview; Protect colored text, red/blue stamps & highlights (>18% saturation) ON by default plus automatic photo/cover protection.",
+            },
+            {
+              label: "Output Quality",
+              value:
+                "Choose Sharper 144 DPI (2x) or Compact 72 DPI (1x) PNG-based -whitened.pdf export (capped at 8,192 px max edge and ~16 MP per page).",
+            },
+            {
+              label: "Price & Limits",
+              value:
+                "100% free, no signup, no watermark, no server file-size cap, and no hourly limit (bounded only by device memory).",
+            },
+          ] satisfies QuickSpecRow[]}
+        />
         <section id="how-to" className="mx-auto max-w-4xl border-t border-neutral-900 px-6 py-12">
           <h2 className="text-center text-2xl font-bold sm:text-3xl">How to whiten PDF background</h2>
           <ol className="mt-8 grid gap-5 sm:grid-cols-3">

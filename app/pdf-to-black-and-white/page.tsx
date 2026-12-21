@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { MonochromeWorkspace } from "@/components/monochrome-workspace";
+import { QuickSpecs, type QuickSpecRow } from "@/components/quick-specs";
 import { Footer } from "@/components/footer";
 import { ToolNavigation } from "@/components/tool-navigation";
 import { IconLock } from "@/components/icons";
@@ -179,6 +180,36 @@ export default function BlackAndWhitePage() {
           </div>
         </section>
         <MonochromeWorkspace />
+        <QuickSpecs
+          ariaLabel="PDF to Black and White quick specifications"
+          rows={[
+            {
+              label: "Engine & Stack",
+              value:
+                "100% local browser processing via Mozilla PDF.js, pdf-lib, OffscreenCanvas, and a background Web Worker. Open-source MIT code on GitHub.",
+            },
+            {
+              label: "Privacy Verification",
+              value:
+                "Zero server uploads. Verify in DevTools (F12 → Network tab shows 0 upload requests) or run offline after loading the page.",
+            },
+            {
+              label: "Conversion Modes",
+              value:
+                "Strict 2-color Pure Black & White (#000000 / #FFFFFF) with a live 1–254 threshold slider (default 128), plus perceptual Grayscale (0.299R + 0.587G + 0.114B).",
+            },
+            {
+              label: "Preview & Export Specs",
+              value:
+                "Live side-by-side preview of every page; PNG-based PDF export up to 2x (8,192 px max edge, 16 MP per page) with an invisible Latin text layer on upright pages.",
+            },
+            {
+              label: "Price & Limits",
+              value:
+                "100% free, no signup, no watermark, no daily or server file-size limit (bounded only by device memory).",
+            },
+          ] satisfies QuickSpecRow[]}
+        />
         <section
           id="how-to"
           className="mx-auto max-w-4xl border-t border-neutral-900 px-6 py-12"

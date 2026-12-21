@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Downloader } from "@/components/downloader";
 import { BelowToolAd } from "@/components/below-tool-ad";
+import { QuickSpecs, type QuickSpecRow } from "@/components/quick-specs";
 import { Footer } from "@/components/footer";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import {
@@ -226,6 +227,38 @@ export default function InvertPdfColorsEsPage() {
           </p>
           <BelowToolAd label="Publicidad" />
         </section>
+
+        <QuickSpecs
+          heading="Especificaciones rápidas"
+          ariaLabel="Especificaciones rápidas de Invertir colores PDF"
+          rows={[
+            {
+              label: "Motor y código abierto",
+              value:
+                "Procesamiento 100% en tu navegador con Mozilla PDF.js, pdf-lib, OffscreenCanvas y Web Worker en segundo plano. Código abierto (licencia MIT) en GitHub.",
+            },
+            {
+              label: "Verificación de privacidad",
+              value:
+                "Cero subidas al servidor. Abre DevTools (F12 → Network) al soltar un PDF para comprobar 0 envíos, o desconecta el Wi-Fi tras cargar la página: funciona sin conexión (offline).",
+            },
+            {
+              label: "Direcciones e imágenes",
+              value:
+                "Claro → Oscuro (Midnight, Sepia, Solarized, OLED #000000 con Oscuridad 50–100% y Calidez 0–100%) y Oscuro → Claro (Imprimir: pasa fondos oscuros a #FFFFFF); control Auto, Original o Invertir para no arruinar fotos.",
+            },
+            {
+              label: "Texto seleccionable y resolución",
+              value:
+                "En páginas vectoriales compatibles reescribe el flujo de color directamente (conserva texto seleccionable, enlaces y tamaño ligero); páginas escaneadas se exportan hasta 1.5x (4096 px máx., ~8.4 MP).",
+            },
+            {
+              label: "Precio y límites",
+              value:
+                "100% gratis, sin registro, sin marca de agua y sin cuota por hora ni límite de páginas (solo limitado por la memoria del navegador).",
+            },
+          ] satisfies QuickSpecRow[]}
+        />
 
         <section
           id="ejemplos"

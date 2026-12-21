@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Converter } from "@/components/converter";
 import { BelowToolAd } from "@/components/below-tool-ad";
+import { QuickSpecs, type QuickSpecRow } from "@/components/quick-specs";
 import { Footer } from "@/components/footer";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { IconLock, IconPalette, IconSmartphone } from "@/components/icons";
@@ -233,6 +234,38 @@ export default function HomeEs() {
           </p>
           <BelowToolAd label="Publicidad" />
         </section>
+
+        <QuickSpecs
+          heading="Especificaciones rápidas"
+          ariaLabel="Especificaciones rápidas del lector PDF en modo oscuro"
+          rows={[
+            {
+              label: "Motor y código abierto",
+              value:
+                "Procesamiento 100% local en el navegador con Mozilla PDF.js, pdf-lib, OffscreenCanvas y Web Worker. Código abierto bajo licencia MIT en GitHub.",
+            },
+            {
+              label: "Verificación de privacidad",
+              value:
+                "Cero subidas al servidor. Compruébalo en DevTools (F12 → pestaña Network muestra 0 envíos de archivo) o desconecta el Wi-Fi tras cargar la página: funciona sin conexión (offline).",
+            },
+            {
+              label: "Temas y fotos naturales",
+              value:
+                "4 temas (Midnight, Sepia, Solarized, OLED #000000) con controles de Oscuridad y Calidez; el modo Auto conserva los colores naturales de las fotos sin volverlas negativos.",
+            },
+            {
+              label: "Lectura y exportación",
+              value:
+                "Lee sin alterar tu archivo original o descarga una copia oscura permanente desde Invertir colores PDF (conserva texto seleccionable en páginas vectoriales compatibles).",
+            },
+            {
+              label: "Precio y límites",
+              value:
+                "100% gratis, sin registro, sin marca de agua y sin límite diario ni de páginas (solo depende de la memoria de tu dispositivo).",
+            },
+          ] satisfies QuickSpecRow[]}
+        />
 
         {/* Visual proof */}
         <section

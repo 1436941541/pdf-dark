@@ -2,6 +2,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DeskewWorkspace } from "@/components/deskew-workspace";
+import { QuickSpecs, type QuickSpecRow } from "@/components/quick-specs";
 import { Footer } from "@/components/footer";
 import { IconLock } from "@/components/icons";
 import { ToolNavigation } from "@/components/tool-navigation";
@@ -125,6 +126,36 @@ export default function DeskewPage() {
           </div>
         </section>
         <DeskewWorkspace />
+        <QuickSpecs
+          ariaLabel="Deskew PDF quick specifications"
+          rows={[
+            {
+              label: "Engine & Stack",
+              value:
+                "100% local browser processing via Mozilla PDF.js, pdf-lib, OffscreenCanvas, and a background Web Worker. Open-source MIT code on GitHub.",
+            },
+            {
+              label: "Privacy Verification",
+              value:
+                "Zero server uploads. Verify in DevTools (F12 → Network tab shows 0 upload requests) or disconnect Wi-Fi after page load to deskew scans completely offline.",
+            },
+            {
+              label: "Auto & Manual Deskew",
+              value:
+                "Per-page automatic text-line tilt detection (±0.2° to ±6.8°, 0.05° fine search) plus per-page manual angle slider (−10.0° to +10.0° in 0.1° steps) with live Original vs Straightened preview.",
+            },
+            {
+              label: "Margins & Output Specs",
+              value:
+                "Corner-safe white margin expansion (no corner cropping); straight pages stay at 0.0°; PNG-based -deskewed.pdf export up to 144 DPI (2x, capped at 8,192 px / 16 MP per page).",
+            },
+            {
+              label: "Price & Limits",
+              value:
+                "100% free, no signup, no watermark, no 3-task hourly cap, and no page limit (bounded only by device browser memory).",
+            },
+          ] satisfies QuickSpecRow[]}
+        />
         <section id="how-to" className="mx-auto max-w-4xl border-t border-neutral-900 px-6 py-12">
           <h2 className="text-center text-2xl font-bold sm:text-3xl">How to deskew PDF pages</h2>
           <ol className="mt-8 grid gap-5 sm:grid-cols-3">

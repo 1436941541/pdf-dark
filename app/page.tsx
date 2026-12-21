@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Converter } from "@/components/converter";
 import { BelowToolAd } from "@/components/below-tool-ad";
+import { QuickSpecs, type QuickSpecRow } from "@/components/quick-specs";
 import { Footer } from "@/components/footer";
 import { ToolNavigation } from "@/components/tool-navigation";
 import { IconLock, IconPalette, IconSmartphone } from "@/components/icons";
@@ -222,6 +223,37 @@ export default function Home() {
           </p>
           <BelowToolAd />
         </section>
+
+        <QuickSpecs
+          ariaLabel="PDF Dark Mode Reader quick specifications"
+          rows={[
+            {
+              label: "Engine & Stack",
+              value:
+                "Runs 100% locally in your browser using Mozilla PDF.js, pdf-lib, OffscreenCanvas, and a background Web Worker. Open-source MIT code on GitHub.",
+            },
+            {
+              label: "Privacy Verification",
+              value:
+                "Zero server uploads. Verify directly in DevTools (F12 → Network tab shows 0 file upload requests) or disconnect Wi-Fi after loading — conversion still runs offline.",
+            },
+            {
+              label: "Themes & Photo Handling",
+              value:
+                "4 themes (Midnight, Sepia, Solarized, OLED #000000) with Darkness (50–100%) and Warmth (0–100%) sliders; Auto image mode preserves photographs in natural colors while darkening text and backgrounds.",
+            },
+            {
+              label: "Reading & Export",
+              value:
+                "Read in-browser without altering your source file, or download a permanent dark-mode PDF via Invert PDF Colors (direct vector color-stream rewrite keeps sharp selectable text on compatible pages).",
+            },
+            {
+              label: "Price & Limits",
+              value:
+                "100% free, no account, no watermark, no daily or page limit (bounded only by device browser memory).",
+            },
+          ] satisfies QuickSpecRow[]}
+        />
 
         {/* Visual proof — original vs naive inversion vs PDF Dark */}
         <section

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Downloader } from "@/components/downloader";
 import { BelowToolAd } from "@/components/below-tool-ad";
+import { QuickSpecs, type QuickSpecRow } from "@/components/quick-specs";
 import { Footer } from "@/components/footer";
 import { ToolNavigation } from "@/components/tool-navigation";
 import { IconLock, IconPalette, IconDownload, IconSmartphone } from "@/components/icons";
@@ -189,6 +190,37 @@ export default function InvertPdfColorsPage() {
           </p>
           <BelowToolAd />
         </section>
+
+        <QuickSpecs
+          ariaLabel="Invert PDF Colors quick specifications"
+          rows={[
+            {
+              label: "Engine & Stack",
+              value:
+                "100% browser-side pipeline powered by Mozilla PDF.js, pdf-lib, OffscreenCanvas, and a background Web Worker. Open-source MIT repository on GitHub.",
+            },
+            {
+              label: "Privacy Verification",
+              value:
+                "Zero server uploads. Open DevTools (F12 → Network tab) while dropping a PDF to confirm 0 upload requests, or turn off Wi-Fi after page load — the converter works completely offline.",
+            },
+            {
+              label: "Directions & Image Modes",
+              value:
+                "Light → Dark (Midnight, Sepia, Solarized, OLED #000000 with Darkness 50–100% and Warmth 0–100%) and Dark → Light (Print: snaps dark slides to #FFFFFF); per-image Auto, Original, or Invert control keeps photos natural.",
+            },
+            {
+              label: "Selectable Text & Resolution",
+              value:
+                "Compatible vector pages rewrite the PDF color stream directly (keeping crisp selectable text, links, and compact size); scanned or rasterized pages export up to 1.5x (4,096 px max edge, ~8.4 MP).",
+            },
+            {
+              label: "Price & Limits",
+              value:
+                "100% free, no signup, no watermark, no hourly task cap or page limit (bounded only by available device memory).",
+            },
+          ] satisfies QuickSpecRow[]}
+        />
 
         {/* How it works + two real 3-column output comparisons */}
         <section
