@@ -21,7 +21,7 @@ test('URLs and code frames exclude PDF data, credentials, tracker IDs and arbitr
   assert.equal(diagnosticTarget('blob:https://pdfdark.org/SECRET'), null);
   assert.equal(diagnosticTarget('https://pdfdark.org/?private=' + 'x'.repeat(5000)), null);
   assert.equal(diagnosticTarget('https://x.ingest.us.sentry.io/api/123/envelope/?sentry_key=SECRET'), null);
-  assert.deepEqual(diagnosticTarget('https://pdfdark.org/deskew-pdf?_rsc=SECRET'), { service: 'site', url: 'site:/deskew-pdf', rsc: true });
+  assert.deepEqual(diagnosticTarget('https://pdfdark.org/straighten-pdf?_rsc=SECRET'), { service: 'site', url: 'site:/straighten-pdf', rsc: true });
   for (const input of ['https://name:SECRET@private.example/private.pdf?token=SECRET', 'https://pdfdark.org/private-document.pdf', 'https://region1.google-analytics.com/g/collect?cid=SECRET']) {
     assert(!JSON.stringify(diagnosticTarget(input)).includes('SECRET'));
     assert(!JSON.stringify(diagnosticTarget(input)).includes('private'));
@@ -156,7 +156,7 @@ test('client entry point wires diagnostics before Sentry and preserves router ca
   }, entryExports, win, { env: { NEXT_PUBLIC_SENTRY_DSN: 'https://public@example.invalid/1' } });
   assert.equal(lifecycleHost, win);
   assert.notEqual(win.fetch, originalFetch);
-  await win.fetch('https://pdfdark.org/deskew-pdf?_rsc=SECRET');
+  await win.fetch('https://pdfdark.org/straighten-pdf?_rsc=SECRET');
   entryExports.onRouterTransitionStart('/whiten-pdf?secret=SECRET', 'push');
   assert.deepEqual(routerArgs, ['/whiten-pdf?secret=SECRET', 'push']);
   assert.equal(options.beforeBreadcrumb({ category: 'console' }), null);

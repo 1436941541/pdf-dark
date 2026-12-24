@@ -41,8 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${base}/deskew-pdf`,
-      lastModified: "2026-11-19",
+      url: `${base}/straighten-pdf`,
+      lastModified: "2026-12-24",
       changeFrequency: "monthly",
       priority: 0.9,
     },

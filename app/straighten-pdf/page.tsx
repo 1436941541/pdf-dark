@@ -11,7 +11,7 @@ import { getSiteUrl } from "@/lib/site";
 const TITLE = "Deskew PDF Online Free (Auto & 0.1° Manual Preview)";
 const DESCRIPTION =
   "Deskew PDF scans to straighten crooked pages in your browser with no upload or task cap. Auto-detect tilt or dial in ±10° in 0.1° steps with live preview.";
-const SLUG = "/deskew-pdf";
+const SLUG = "/straighten-pdf";
 const SOCIAL = {
   url: "/examples/deskew/social.png",
   width: 1200,
@@ -109,7 +109,7 @@ export default function DeskewPage() {
         </div>
       </header>
       <main className="w-full flex-1">
-        <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Deskew PDF", href: "/deskew-pdf" }]} />
+        <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Deskew PDF", href: SLUG }]} />
         <section className="mx-auto max-w-5xl px-6 pb-8 pt-10 text-center">
           <h1 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">Deskew PDF</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-neutral-300">

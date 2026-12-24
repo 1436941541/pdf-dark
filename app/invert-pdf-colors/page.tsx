@@ -483,7 +483,7 @@ export default function InvertPdfColorsPage() {
                 . If a scan is crooked or has gray paper before printing, you
                 can also{" "}
                 <Link
-                  href="/deskew-pdf"
+                  href="/straighten-pdf"
                   className="text-amber-400 hover:underline"
                 >
                   deskew PDF pages

@@ -12,6 +12,12 @@ export type ChangelogEntry = {
 // and analytics tweaks don't belong here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-24",
+    tag: "Improved",
+    title: "New address for Deskew PDF",
+    description: "Update your bookmark to /straighten-pdf. The tool works as before, and the old address has retired.",
+  },
+  {
     date: "2026-09-05",
     tag: "New",
     title: "Turkish, Indonesian, and German versions",

@@ -27,7 +27,7 @@ for (const path of Object.keys(redirects)) {
   paths.push(path);
   if (!path.includes("%")) paths.push(`${path}/`);
 }
-paths.push("/mcp", "/mcp/");
+paths.push("/mcp", "/mcp/", "/deskew-pdf", "/deskew-pdf/");
 
 const uniquePaths = [...new Set(paths)];
 // Cloudflare allows at most 100 run_worker_first patterns.

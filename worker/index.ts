@@ -100,7 +100,12 @@ const worker = {
       return Response.redirect(dest.toString(), 301);
     }
 
-    let response = await env.ASSETS.fetch(request);
+    let response = normalizePath(url.pathname) === "/deskew-pdf"
+      ? new Response(request.method === "HEAD" ? null : "Gone", {
+          status: 410,
+          headers: { "Cache-Control": "public, max-age=300" },
+        })
+      : await env.ASSETS.fetch(request);
     const contentType = response.headers.get("content-type") ?? "";
 
     // Rewrite <html lang="en"> on localized static HTML routes.

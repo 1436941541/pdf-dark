@@ -219,7 +219,7 @@ export default function Home() {
             Working with a gray or crooked scan?{" "}
             <Link href="/whiten-pdf-background" className="text-amber-400 hover:underline">Whiten the PDF background</Link>{" "}
             or{" "}
-            <Link href="/deskew-pdf" className="text-amber-400 hover:underline">deskew PDF pages</Link>.
+            <Link href="/straighten-pdf" className="text-amber-400 hover:underline">deskew PDF pages</Link>.
           </p>
           <BelowToolAd />
         </section>

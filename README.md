@@ -13,7 +13,7 @@ PDF Dark is a free, open-source suite of 100% browser-side PDF tools powered by 
 | **PDF Dark Mode Reader** | [pdfdark.org](https://pdfdark.org/) | 4 themes (Midnight, Sepia, Solarized, OLED `#000000`), Darkness/Warmth sliders, Auto photo preservation, no upload |
 | **Invert PDF Colors** | [pdfdark.org/invert-pdf-colors](https://pdfdark.org/invert-pdf-colors) | Light → Dark & Dark → Light (Print `#FFFFFF`), direct vector color-stream rewrite keeps selectable text, no watermark |
 | **PDF to Black and White** | [pdfdark.org/pdf-to-black-and-white](https://pdfdark.org/pdf-to-black-and-white) | Pure 2-color B&W (`#000000`/`#FFFFFF`) with live 1–254 threshold preview + Grayscale, up to 2x (16 MP) |
-| **Deskew PDF** | [pdfdark.org/deskew-pdf](https://pdfdark.org/deskew-pdf) | Auto per-page text-line tilt detection (±0.2° to ±6.8°) + ±10.0° (0.1° step) manual slider, corner-safe margins, no hourly cap |
+| **Deskew PDF** | [pdfdark.org/straighten-pdf](https://pdfdark.org/straighten-pdf) | Auto per-page text-line tilt detection (±0.2° to ±6.8°) + ±10.0° (0.1° step) manual slider, corner-safe margins, no hourly cap |
 | **Whiten PDF Background** | [pdfdark.org/whiten-pdf-background](https://pdfdark.org/whiten-pdf-background) | 0–100% scan whitening slider, colored stamps & highlights protection (>18% saturation) ON by default, 144/72 DPI |
 
 Also available in Spanish ([/es](https://pdfdark.org/es), [/es/invert-pdf-colors](https://pdfdark.org/es/invert-pdf-colors)), Portuguese ([/pt](https://pdfdark.org/pt), [/pt/invert-pdf-colors](https://pdfdark.org/pt/invert-pdf-colors)), and German ([/de](https://pdfdark.org/de), [/de/invert-pdf-colors](https://pdfdark.org/de/invert-pdf-colors)).

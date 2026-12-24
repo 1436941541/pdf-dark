@@ -82,7 +82,7 @@ test('success and abort settle each operation once, with duration and original p
   setup((name, data) => events.push({ name, data }));
   const controller = new AbortController();
   const op = beginPdfOperation('deskew', 'export', { signal: controller.signal, bytes: 4096, pages: 3 });
-  window.location.pathname = '/deskew-pdf';
+  window.location.pathname = '/straighten-pdf';
   op.success(); op.success(); controller.abort(); op.failure(Error('late')); op.cancel();
   assert.deepEqual(events.map(e => e.name), ['pdf_start', 'pdf_success']);
   assert.equal(events[1].data.page, '/whiten-pdf');

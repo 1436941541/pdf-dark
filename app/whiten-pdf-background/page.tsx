@@ -234,7 +234,7 @@ export default function WhitenPdfBackgroundPage() {
           </div>
           <p className="mt-8 text-center text-sm text-neutral-500">
             If your scan pages are also crooked, straighten tilted text lines in{" "}
-            <Link href="/deskew-pdf" className="text-amber-400 hover:underline">
+            <Link href="/straighten-pdf" className="text-amber-400 hover:underline">
               Deskew PDF
             </Link>{" "}
             before or after whitening. For night screen reading without changing the file, open the{" "}

@@ -87,10 +87,7 @@ const TOOL_URLS: Record<string, Record<string, string>> = {
     de: "https://pdfdark.org/de/whiten-pdf-background",
   },
   deskew: {
-    en: "https://pdfdark.org/deskew-pdf",
-    es: "https://pdfdark.org/es/deskew-pdf",
-    pt: "https://pdfdark.org/pt/deskew-pdf",
-    de: "https://pdfdark.org/de/deskew-pdf",
+    en: "https://pdfdark.org/straighten-pdf",
   },
 };
 

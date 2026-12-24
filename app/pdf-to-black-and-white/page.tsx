@@ -304,7 +304,7 @@ export default function BlackAndWhitePage() {
           </div>
           <p className="mt-8 text-center text-sm text-neutral-500">
             If your scan pages are tilted, straighten them first in{" "}
-            <Link href="/deskew-pdf" className="text-amber-400 hover:underline">
+            <Link href="/straighten-pdf" className="text-amber-400 hover:underline">
               Deskew PDF
             </Link>
             . To read on a screen at night instead of printing, open the{" "}
